@@ -1,5 +1,10 @@
 # heard
 
+[![test and deploy](https://github.com/brijeshd16/heard/actions/workflows/pages.yml/badge.svg)](https://github.com/brijeshd16/heard/actions/workflows/pages.yml)
+[![Open the app](https://img.shields.io/badge/open-the%20app-d6b97c)](https://brijeshd16.github.io/heard/)
+[![Runs on the device](https://img.shields.io/badge/speech-on%20the%20device-2ea44f)](https://brijeshd16.github.io/heard/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Talk to remember. Ask to recall.
 
 heard is a voice memory for your phone. You record a thought, a call summary or a promise you made, and later you ask a question in plain words: "what did I promise Marc", "ideas from last week", "when is the dentist". It answers from what you actually said and shows the exact moment, so you can tap and hear it in your own voice.
