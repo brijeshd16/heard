@@ -2,6 +2,7 @@ import "./style.css";
 import { answer, describeTime } from "./answer";
 import { formatClock } from "./audio";
 import * as db from "./db";
+import { entriesToMarkdown } from "./export";
 import { Recorder } from "./recorder";
 import { search } from "./search";
 import { DEFAULTS, loadSettings, type Settings, saveSettings } from "./settings";
@@ -430,6 +431,18 @@ function settingsView() {
           },
         },
         "Export everything",
+      ),
+      h(
+        "button.ghost",
+        {
+          onclick: async () => {
+            const md = entriesToMarkdown(await db.allEntries());
+            const blob = new Blob([md], { type: "text/markdown" });
+            const a = h("a", { href: URL.createObjectURL(blob), download: `heard-${new Date().toISOString().slice(0, 10)}.md` });
+            a.click();
+          },
+        },
+        "Export Markdown",
       ),
       h("button.ghost", { onclick: () => importer.click() }, "Import"),
       importer,
