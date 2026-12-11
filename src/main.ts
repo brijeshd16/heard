@@ -2,6 +2,7 @@ import "./style.css";
 import { answer, describeTime } from "./answer";
 import { formatClock } from "./audio";
 import * as db from "./db";
+import { decryptBackup, encryptBackup, type EncryptedBackup } from "./crypto";
 import { entriesToMarkdown } from "./export";
 import { Recorder } from "./recorder";
 import { search } from "./search";
@@ -370,7 +371,14 @@ function settingsView() {
     const f = importer.files?.[0];
     if (!f) return;
     try {
-      toast(`Imported ${await db.importAll(await f.text())} entries.`);
+      let raw = await f.text();
+      const parsed = JSON.parse(raw) as Partial<EncryptedBackup>;
+      if (parsed && parsed.v === 1 && parsed.alg === "AES-256-GCM") {
+        const pass = window.prompt("Enter passphrase to decrypt backup:");
+        if (!pass) return;
+        raw = await decryptBackup(parsed as EncryptedBackup, pass);
+      }
+      toast(`Imported ${await db.importAll(raw)} entries.`);
     } catch (err) {
       toast(err instanceof Error ? err.message : String(err));
     }
@@ -443,6 +451,20 @@ function settingsView() {
           },
         },
         "Export Markdown",
+      ),
+      h(
+        "button.ghost",
+        {
+          onclick: async () => {
+            const pass = window.prompt("Passphrase for encrypted backup:");
+            if (!pass) return;
+            const bundle = await encryptBackup(await db.exportAll(), pass);
+            const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+            const a = h("a", { href: URL.createObjectURL(blob), download: `heard-${new Date().toISOString().slice(0, 10)}.heard.json` });
+            a.click();
+          },
+        },
+        "Export Encrypted",
       ),
       h("button.ghost", { onclick: () => importer.click() }, "Import"),
       importer,
