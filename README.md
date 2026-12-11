@@ -35,7 +35,7 @@ heard does it the other way round:
 - There is no heard server. The app is static files on GitHub Pages.
 - With the defaults (on-device transcription, search only) nothing you record ever leaves the phone.
 - If you add an API key, it is stored in the browser on that phone and only sent to the service you entered. Audio goes to your transcription service, and only the few matching passages go to your answer model, never the whole archive.
-- Clearing the browser's data deletes your memories. Use **Settings > Export everything** now and then.
+- Clearing the browser's data deletes your memories. Use **Settings > Export everything** (JSON) or **Export Markdown** now and then.
 
 ## Known limits
 
